@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday, JIYA! 🎂</title>
+  <style>
+    /* ==== VARIABLES ==== */
+    :root {
+      --bg1: #ffd1dc;
+      --bg2: #fff7d6;
+      --text: #2a2a2a;
+      --accent: #ff62a5;
+      --accent-2: #6ecbff;
+      --card: rgba(255,255,255,0.65);
+      --shadow: 0 20px 60px rgba(0,0,0,0.15);
+    }
+    .theme-sky {
+      --bg1: #c9e9ff;
+      --bg2: #f7e3ff;
+      --accent: #6ecbff;
+      --accent-2: #a58bff;
+      --card: rgba(255,255,255,0.7);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin:0; }
+
+    body {
+      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, "SF Pro Rounded", "Segoe UI Variable", "Helvetica Neue", Arial, "Noto Color Emoji", "Apple Color Emoji", sans-serif;
+      color: var(--text);
+      background: linear-gradient(120deg, var(--bg1), var(--bg2));
+      background-size: 200% 200%;
+      animation: bgShift 10s ease-in-out infinite;
+      overflow-x: hidden;
+    }
+    @keyframes bgShift {
+      0%,100%{ background-position: 0% 50% }
+      50%{ background-position: 100% 50% }
+    }
+
+    .container { max-width:980px; margin:0 auto; padding:24px; display:grid; gap:16px; }
+
+    header { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .badge { padding:8px 14px; border-radius:999px; background:var(--card); backdrop-filter:blur(6px); box-shadow:var(--shadow); font-weight:700; }
+
+    .title { text-align:center; font-size:clamp(38px,5vw,64px); font-weight:900; margin:10px 0; }
+    .jiya {
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      -webkit-background-clip:text; color:transparent;
+      filter:drop-shadow(0 6px 20px rgba(0,0,0,0.15));
+      position:relative;
+    }
+    .jiya::after{content:"✨";position:absolute;right:-1.2ch;top:-0.2em;animation:twinkle 1.4s infinite;}
+    @keyframes twinkle{0%,100%{transform:scale(.8);opacity:.6}50%{transform:scale(1.2) rotate(12deg);opacity:1}}
+
+    .card { background:var(--card); padding:22px; border-radius:24px; box-shadow:var(--shadow); backdrop-filter:blur(8px); }
+    .wish{font-size:clamp(18px,2.3vw,22px);}
+    .quote{font-size:clamp(16px,2vw,20px); opacity:.9;}
+
+    .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;}
+    button{padding:12px 14px; border-radius:16px; border:0; cursor:pointer; font-weight:700; background:radial-gradient(120% 120% at 30% 20%,rgba(255,255,255,0.85),rgba(255,255,255,0.6)); box-shadow:0 12px 30px rgba(0,0,0,0.12), inset 0 0 0 2px rgba(255,255,255,0.6);}
+    button:hover{transform:translateY(-2px); filter:brightness(1.05);}
+    button:active{transform:translateY(0); box-shadow:inset 0 6px 16px rgba(0,0,0,0.18);}
+
+    .countdown{display:flex;gap:10px;flex-wrap:wrap;font-weight:800;}
+    .chip{padding:8px 12px;border-radius:12px;background:rgba(255,255,255,0.7);box-shadow:var(--shadow);}
+    footer{text-align:center;opacity:.8;font-size:14px;padding:12px 0 30px;}
+
+    .sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;}
+    #fx{position:fixed;inset:0;pointer-events:none;mix-blend-mode:screen;}
+    .confetti{position:fixed;top:-10px;width:10px;height:16px;border-radius:2px;animation:fall linear forwards;}
+    @keyframes fall{to{transform:translateY(110vh) rotate(540deg);}}
+
+    .modal-backdrop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.25);}
+    .modal{background:var(--card);padding:24px;border-radius:22px;max-width:520px;box-shadow:var(--shadow);}
+  </style>
+</head>
+<body>
+  <canvas id="fx"></canvas>
+  <div class="sky" id="sky"></div>
+
+  <div class="container">
+    <header>
+      <span class="badge">🎂 Birthday Wish</span>
+      <div class="countdown" id="countdown"><span class="chip">⏳ Getting ready…</span></div>
+      <button id="themeBtn">🌈 Theme</button>
+    </header>
+
+    <h1 class="title">Happy Birthday, <span class="jiya">JIYA</span>! 💖</h1>
+
+    <section class="card">
+      <p class="wish">Dear <strong class="jiya">JIYA</strong>, tumhari muskurahat se har din bright hota hai! 🎉💐</p>
+      <p class="quote">“May your heart stay kind, your dreams stay big, and your coffee stay strong.” ☕✨</p>
+    </section>
+
+    <section class="controls">
+      <button id="confettiBtn">🎊 Launch Confetti</button>
+      <button id="surpriseBtn">🎁 Surprise</button>
+      <button id="fireworkBtn">🎆 Fireworks</button>
+      <button id="balloonBtn">🎈 Balloons</button>
+      <button id="shuffleBtn">💌 New Message</button>
+      <button id="copyBtn">📋 Copy Wish</button>
+    </section>
+
+    <footer>Made with 💗 for <span class="jiya">JIYA</span></footer>
+  </div>
+
+  <div class="modal-backdrop" id="backdrop">
+    <div class="modal">
+      <h3>For <span class="jiya">JIYA</span> 🫶</h3>
+      <p id="modalText">You’re a whole sparkly universe in one smile. Happiest Birthday! 🌟</p>
+      <button id="closeModal">Close</button>
+    </div>
+  </div>
+
+<script>
+/* === Theme === */
+document.getElementById('themeBtn').onclick=()=>document.body.classList.toggle('theme-sky');
+
+/* === Countdown === */
+const countdownEl=document.getElementById('countdown');
+const target=new Date(); target.setHours(23,59,59,999);
+function updateCD(){
+  const now=new Date(); let diff=target-now;
+  if(diff<0) diff=0;
+  const h=Math.floor(diff/3.6e6), m=Math.floor(diff%3.6e6/6e4), s=Math.floor(diff%6e4/1e3);
+  countdownEl.innerHTML=`<span class="chip">⏳</span><span class="chip">${h}h</span><span class="chip">${m}m</span><span class="chip">${s}s</span>`;
+}
+setInterval(updateCD,1000); updateCD();
+
+/* === Confetti === */
+document.getElementById('confettiBtn').onclick=()=>{
+  for(let i=0;i<100;i++){
+    const c=document.createElement('div');
+    c.className='confetti';
+    c.style.left=Math.random()*100+'vw';
+    c.style.background=`hsl(${Math.random()*360},90%,65%)`;
+    c.style.animationDuration=(6+Math.random()*3)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),10000);
+  }
+};
+
+/* === Balloons === */
+const sky=document.getElementById('sky');
+document.getElementById('balloonBtn').onclick=()=>{
+  for(let i=0;i<12;i++) setTimeout(()=>{
+    const b=document.createElement('div');
+    const size=40+Math.random()*50, left=Math.random()*100;
+    b.style.cssText=`position:absolute;bottom:-80px;left:${left}vw;width:${size}px;height:${size*1.2}px;border-radius:50%;background:hsl(${Math.random()*360},80%,70%);`;
+    sky.appendChild(b);
+    b.animate([{transform:'translateY(0)'},{transform:'translateY(-110vh)'}],{duration:8000,easing:'ease-out',fill:'forwards'});
+    setTimeout(()=>b.remove(),8000);
+  },i*200);
+};
+
+/* === Modal Surprise === */
+const surpriseBtn=document.getElementById('surpriseBtn');
+const backdrop=document.getElementById('backdrop');
+const closeModal=document.getElementById('closeModal');
+const modalText=document.getElementById('modalText');
+const lines=["JIYA you bring joy everywhere! 💖","Cupcakes & happiness only for you 🧁","Wishes flying to you today 🪽","Stay blessed always 🌸","Shine on ✨"];
+surpriseBtn.onclick=()=>{modalText.textContent=lines[Math.floor(Math.random()*lines.length)];backdrop.style.display='flex';};
+closeModal.onclick=()=>backdrop.style.display='none';
+backdrop.onclick=e=>{if(e.target===backdrop) backdrop.style.display='none'};
+
+/* === Fireworks === */
+const canvas=document.getElementById('fx'); const ctx=canvas.getContext('2d');
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;} resize(); onresize=resize;
+let particles=[];
+function firework(x,y,color){for(let i=0;i<60;i++){const a=2*Math.PI*i/60,s=2+Math.random()*3;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:60,color});}}
+function tick(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.03;p.life--;ctx.fillStyle=p.color;ctx.fillRect(p.x,p.y,3,3);if(p.life<=0)particles.splice(i,1)});requestAnimationFrame(tick);} tick();
+document.getElementById('fireworkBtn').onclick=()=>{for(let i=0;i<5;i++)setTimeout(()=>firework(Math.random()*canvas.width,Math.random()*canvas.height/2,`hsl(${Math.random()*360},100%,70%)`),i*250);};
+
+/* === Shuffle Message === */
+const shuffleBtn=document.getElementById('shuffleBtn');
+const wishPara=document.querySelector('.wish');
+const msgs=["Happy Birthday, JIYA! 🌷","JIYA keep shining! ✨","Adventures ahead, JIYA! 🌈","Celebrate big, JIYA! 🎉","Bestie mode: ON 🎂"];
+shuffleBtn.onclick=()=>wishPara.textContent=msgs[Math.floor(Math.random()*msgs.length)];
+
+/* === Copy === */
+document.getElementById('copyBtn').onclick=()=>{
+  navigator.clipboard.writeText(wishPara.textContent).then(()=>alert("Wish copied!"));
+};
+</script>
+</body>
+</html>
